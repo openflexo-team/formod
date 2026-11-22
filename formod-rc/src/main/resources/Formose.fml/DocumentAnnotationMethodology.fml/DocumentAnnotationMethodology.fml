@@ -2,7 +2,10 @@
  * Methodology annotating the elements and requirements of a Formose project with references to the documents of its library.
  *
  * An ElementReference gathers, for one element of the core model, the document portions that describe it; a RequirementReference
- * does the same for one requirement. References nobody has classified yet are held by the single Unclassified instance.
+ * does the same for one requirement, and points at the ElementReference of the element of that requirement. A RequirementReference
+ * is declared at the root, not in its ElementReference: it extends NamedReference, a root concept (CORE-D-96); it is deleted with its
+ * ElementReference. References nobody
+ * has classified yet are held by the single Unclassified instance.
  *
  * Migrated from the legacy DocumentAnnotation-Methodology.fml.xml serialization (formod 2.1), and renamed: a hyphen is not allowed
  * in an FML identifier.
@@ -38,6 +41,10 @@ public model DocumentAnnotationMethodology extends Methodology {
 		return select ElementReference from this;
 	}
 
+	public List<RequirementReference> requirementReferences() {
+		return select RequirementReference from this;
+	}
+
 	create() {
 		name = "DocumentAnnotationMethodology";
 		unclassified = new Unclassified();
@@ -57,16 +64,21 @@ public model DocumentAnnotationMethodology extends Methodology {
 		return new ElementReference::createNewEmptyElementReference(element);
 	}
 
+	/** Delete supplied element reference, with the references of its requirements */
+	public removeElementReference(required ElementReference elementReference) {
+		delete elementReference;
+	}
+
 	/** The reference of supplied requirement, created empty if this requirement has none yet */
 	public RequirementReference getRequirementReference(Requirement requirement) {
 		Element containerElement = requirement.element;
 		ElementReference elementReference = this.getElementReference(containerElement);
-		List<RequirementReference> references = select RequirementReference from elementReference
+		List<RequirementReference> references = select RequirementReference from this
 				where (selected.requirement == requirement);
 		if (references.size > 0) {
 			return references.get(0);
 		}
-		return elementReference.new RequirementReference::createEmpty(requirement);
+		return new RequirementReference::createEmpty(requirement, elementReference);
 	}
 
 	/** Identify a new element from supplied document reference, as a child of supplied element */
@@ -145,7 +157,7 @@ public model DocumentAnnotationMethodology extends Methodology {
 		Element element with ConceptInstance(virtualModelInstance=container.formoseVMI);
 
 		public List<RequirementReference> requirementReferences() {
-			return select RequirementReference from this;
+			return select RequirementReference from container where (selected.elementReference == this);
 		}
 
 		create::createNewEmptyElementReference(required Element anElement) {
@@ -153,20 +165,28 @@ public model DocumentAnnotationMethodology extends Methodology {
 			user = System.getProperty("user.name");
 		}
 
+		// The references of the requirements of this element go with it: they were nested in it before CORE-D-96
 		delete() {
+			for (RequirementReference requirementReference : this.requirementReferences()) {
+				delete requirementReference;
+			}
+		}
+	}
+
+	public concept RequirementReference extends NamedReference {
+
+		Requirement requirement with ConceptInstance(virtualModelInstance=container.formoseVMI);
+
+		/** The reference of the element of the requirement */
+		ElementReference elementReference;
+
+		create::createEmpty(required Requirement aRequirement, required ElementReference anElementReference) {
+			requirement = aRequirement;
+			elementReference = anElementReference;
+			user = System.getProperty("user.name");
 		}
 
-		public concept RequirementReference extends NamedReference {
-
-			Requirement requirement with ConceptInstance(virtualModelInstance=container.container.formoseVMI);
-
-			create::createEmpty(required Requirement aRequirement) {
-				requirement = aRequirement;
-				user = System.getProperty("user.name");
-			}
-
-			delete() {
-			}
+		delete() {
 		}
 	}
 

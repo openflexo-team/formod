@@ -31,7 +31,7 @@ assert annotation.elementReferences().size == 1;
 assert annotation.getElementReference(gear) == gearReference;
 assert annotation.elementReferences().size == 1;
 
-// Same contract for a requirement, whose reference is held by the reference of its element
+// Same contract for a requirement, whose reference points at the reference of its element
 rqt = gear.createRequirement("RQ1", "The gear shall extend in less than 15 seconds");
 rqtReference = annotation.getRequirementReference(rqt);
 assert rqtReference != null;
@@ -44,5 +44,16 @@ assert gearReference.requirementReferences().size == 1;
 // No document reference attached yet
 assert gearReference.references.size == 0;
 assert annotation.unclassified.unclassifiedReferences.size == 0;
+
+// Deleting the reference of an element deletes the references of its requirements (CORE-D-96)
+other = core.projectElement.createChildrenElement("Brake", "The brake");
+otherReference = annotation.getElementReference(other);
+otherRqt = other.createRequirement("RQ2", "The brake shall hold");
+otherRqtReference = annotation.getRequirementReference(otherRqt);
+assert annotation.requirementReferences().size == 2;
+annotation.removeElementReference(gearReference);
+assert annotation.elementReferences().size == 1;
+assert annotation.requirementReferences().size == 1;
+assert annotation.getRequirementReference(otherRqt) == otherRqtReference;
 
 log "Test PASSED: T3 - document annotation methodology referencing elements and requirements";
