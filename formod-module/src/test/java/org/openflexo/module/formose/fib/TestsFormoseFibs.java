@@ -61,7 +61,7 @@ import org.openflexo.module.formose.FMSConstants;
 import org.openflexo.rm.Resource;
 import org.openflexo.rm.ResourceLocator;
 import org.openflexo.rm.Resources;
-import org.openflexo.technologyadapter.gina.model.FMLFIBBindingFactory;
+import org.openflexo.fib.binding.FMLFIBBindingFactory;
 import org.openflexo.test.UITest;
 
 /**

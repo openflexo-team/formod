@@ -79,6 +79,46 @@ concepts that had no inspector received the entries their representation showed:
 
 **Decided with the user (2026-10-12): option (c), the cycle stays.** Cyclic imports are supported by the two-passes loading; the question became why the loader still warns. Answer: it treated a unit still being loaded higher in the stack as complete, in four places of `openflexo-core` (listed in CORE-D-34, fixed 2026-10-13). Measured over the printed output of the test runs (not on a formod-app start), before → after, `formod-test` 32/32 and `formod-module` 17/17 unchanged: `Preventing StackOverflow` 213 → 0 and 110 → 0, `Unresolved type` 182 → 0 and 100 → 0, `Parent concept … not found` 2 → 0 in `formod-module`, `NullPointerException` 10 → 0. The model is untouched. What was left of the 135 was `still invalid`, not caused by the cycle: annotation arguments naming an import (diagram-specification constants), false positives fixed in `openflexo-core` afterwards (CORE-D-34): `formod-test` 574 -> 0, `formod-module` 310 -> 0. Measured on a real formod-app start (2026-10-13): `Preventing StackOverflow` 0, `Unresolved type` 0, `Parent concept … not found` 0; 62 `still invalid` remained (70 before), all of the false-positive family, fixed afterwards in `openflexo-core` (CORE-D-34): 0 on a second formod-app start (2026-10-13), as are `Preventing StackOverflow`, `Unresolved type` and `Parent concept … not found`. The acceptance (no `Unresolved type` / `Preventing StackOverflow` at the start) is met; `formod-test` 32/32 and `formod-module` 17/17 unchanged.
 
+### FORMOD-F-6 — Show the user interfaces stored in the VirtualModel containers  ·  `TODO`
+
+**GitHub:** [openflexo-team/formod#24](https://github.com/openflexo-team/formod/issues/24)
+
+**Problem.** Since the migration of the resource center, formod ships the user interfaces of some concepts in the container of their
+VirtualModel, by convention: `Formose.fml/Formose.fib`, `FormoseCore.fml/Element.fib`,
+`SysMLKaosMethodology.fml/SysMLKaosElementMapping.fib`. No perspective of the Formose module shows them: the module views of the
+perspectives used to come from gina-ta (`FMLControlledFIB*Nature`, `FMLControlledFIB*ModuleView`), which only applied to a VirtualModel
+declaring a `FIBComponentModelSlot` and no longer applied to any. gina-ta is removed from 3.0 (2026-11-27), and with it these dead
+branches of `BPerspective`, `DocumentAnnotationPerspective`, `DomainModelPerspective`, `FormosePerspective` and `SysMLKaosPerspective`.
+Only `FormodContainerUIsTest` checks that the three components resolve, load and have valid bindings.
+
+**Proposed solution.** Show these components through the container-based user interface of fml-gina-extension, in the places where the
+gina-ta branches were:
+- `isRepresentableInModuleView` / `getRepresentableMasterObject`: an instance is representable when its concept drives a component,
+  the test of `FMLGINAPlugin.isRepresentableInModuleView` (`concept.getUIComponentFlexoResource() != null`);
+- `createModuleViewForMasterObject`: `FMLControlledFIBModuleView.viewFor(instance, getController(), this, getController().getModuleLocales())`,
+  used when it is not null, after the specific views (B mapping, domain model mapping, diagram mapping).
+
+A version of this was written and reviewed on 2026-11-27, then set aside because it changes what the user sees and needs to be tried
+in the running application first.
+
+**Points to settle (from the review).**
+- Document annotation: the former gina view was an anonymous subclass that showed and hid the references browser
+  (`willShow`, `willHide`, `updateAsNormalMode`); the constructor of `FMLControlledFIBModuleView` is private, so the same behaviour needs
+  a hook (a protected constructor or a callback) in openflexo-ui. Without it, opening an Element from the references browser hides
+  that browser for good.
+- Opening an Element (double-click in the project or references browser) would replace the current view with `Element.fib`, and the
+  Formose instance would become a master object: in the SysML/KAOS, domain model and document annotation perspectives, selecting it
+  may switch to the main perspective.
+- `viewFor` localizes the component with the `Localized/` dictionary of its VirtualModel, which lacks labels such as `project`,
+  `description`, `methodologies`, `elements`, `children`.
+- The test also matches a `.fib` inherited from a parent concept: a future parent component would claim every child instance.
+- The enterprise architecture editor has the same gap (`EAPerspective`, `BPMNEditor.fib` of bpmn-modeler, and a BPMN node that opens an
+  empty panel); it is to be handled with the same pattern.
+
+**Done when.** In the running formod application, double-clicking an Element, a SysML/KAOS element mapping and the Formose project shows
+its component with translated labels; the references browser of document annotation stays usable; the perspective does not switch
+unexpectedly; a test builds these module views headlessly.
+
 ## B technology adapter
 
 ### FORMOD-F-5 — The B adapter raises typed FML errors instead of returning null after a warning or a printed stack  ·  `DONE`

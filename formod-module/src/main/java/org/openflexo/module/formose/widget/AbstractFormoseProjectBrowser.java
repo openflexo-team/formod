@@ -53,7 +53,7 @@ import org.openflexo.module.formose.controller.FMSController;
 import org.openflexo.module.formose.controller.FMSFIBController;
 import org.openflexo.module.formose.model.FormoseProjectNature;
 import org.openflexo.rm.Resource;
-import org.openflexo.technologyadapter.gina.model.FMLFIBBindingFactory;
+import org.openflexo.fib.binding.FMLFIBBindingFactory;
 import org.openflexo.view.FIBBrowserView;
 import org.openflexo.view.controller.FlexoController;
 

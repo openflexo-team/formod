@@ -52,10 +52,6 @@ import org.openflexo.module.formose.view.FormoseProjectNatureModuleView;
 import org.openflexo.module.formose.view.FormoseWelcomePanelModuleView;
 import org.openflexo.module.formose.widget.AbstractFormoseProjectBrowser;
 import org.openflexo.module.formose.widget.GenericProjectBrowser;
-import org.openflexo.technologyadapter.gina.fml.FMLControlledFIBFlexoConceptInstanceNature;
-import org.openflexo.technologyadapter.gina.fml.FMLControlledFIBVirtualModelInstanceNature;
-import org.openflexo.technologyadapter.gina.view.FMLControlledFIBFlexoConceptInstanceModuleView;
-import org.openflexo.technologyadapter.gina.view.FMLControlledFIBVirtualModelInstanceModuleView;
 import org.openflexo.view.ModuleView;
 import org.openflexo.view.controller.FlexoController;
 import org.openflexo.view.controller.model.NaturePerspective;
@@ -175,22 +171,12 @@ public abstract class FormosePerspective extends NaturePerspective<FormoseProjec
 			return new ConvertToFormoseProjectView((FlexoProject<?>) object, getController(), this);
 		}
 		if (object instanceof FormoseProjectNature) {
-			/*return new FMLControlledFIBVirtualModelInstanceModuleView(((FormoseProjectNature) object).getFormoseView(), getController(), this,
-					getController().getModuleLocales());*/
 			return new FormoseProjectNatureModuleView((FormoseProjectNature) object, getController(), this);
 		}
 
 		if (object instanceof FMLRTVirtualModelInstance) {
-			if (((FMLRTVirtualModelInstance) object).hasNature(FMLControlledFIBVirtualModelInstanceNature.INSTANCE)) {
-				return new FMLControlledFIBVirtualModelInstanceModuleView((FMLRTVirtualModelInstance) object, getController(), this,
-						getController().getModuleLocales());
-			}
 		}
 		if (object instanceof FlexoConceptInstance) {
-			if (((FlexoConceptInstance) object).hasNature(FMLControlledFIBFlexoConceptInstanceNature.INSTANCE)) {
-				return new FMLControlledFIBFlexoConceptInstanceModuleView((FlexoConceptInstance) object, getController(), this,
-						getController().getModuleLocales());
-			}
 
 		}
 
@@ -211,16 +197,10 @@ public abstract class FormosePerspective extends NaturePerspective<FormoseProjec
 			return true;
 		}
 		if (object instanceof FMLRTVirtualModelInstance) {
-			if (((FMLRTVirtualModelInstance) object).hasNature(FMLControlledFIBVirtualModelInstanceNature.INSTANCE)) {
-				return true;
-			}
 			return false;
 		}
 		if (object instanceof FlexoConceptInstance) {
 
-			if (((FlexoConceptInstance) object).hasNature(FMLControlledFIBFlexoConceptInstanceNature.INSTANCE)) {
-				return true;
-			}
 		}
 		return super.isRepresentableInModuleView(object);
 	}

@@ -49,8 +49,6 @@ import org.openflexo.module.formose.view.BMappingModuleView;
 import org.openflexo.module.formose.view.BModuleView;
 import org.openflexo.module.formose.widget.AbstractFormoseProjectBrowser;
 import org.openflexo.module.formose.widget.BBrowser;
-import org.openflexo.technologyadapter.gina.fml.FMLControlledFIBFlexoConceptInstanceNature;
-import org.openflexo.technologyadapter.gina.view.FMLControlledFIBFlexoConceptInstanceModuleView;
 import org.openflexo.view.ModuleView;
 import org.openflexo.view.controller.FlexoController;
 
@@ -89,12 +87,6 @@ public class BPerspective extends FormosePerspective {
 				return new BMappingModuleView(fci, this);
 			}
 
-			if (((FlexoConceptInstance) object).hasNature(FMLControlledFIBFlexoConceptInstanceNature.INSTANCE)) {
-
-				return new FMLControlledFIBFlexoConceptInstanceModuleView((FlexoConceptInstance) object, getController(), this,
-						getController().getModuleLocales());
-			}
-
 		}
 
 		// In all other cases...
@@ -122,9 +114,6 @@ public class BPerspective extends FormosePerspective {
 		if (object instanceof FlexoConceptInstance) {
 
 			if (((FlexoConceptInstance) object).getFlexoConcept().getName().equals(FMSConstants.B_MAPPING_CONCEPT_NAME)) {
-				return true;
-			}
-			if (((FlexoConceptInstance) object).hasNature(FMLControlledFIBFlexoConceptInstanceNature.INSTANCE)) {
 				return true;
 			}
 		}

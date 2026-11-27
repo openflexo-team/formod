@@ -38,7 +38,6 @@
 
 package org.openflexo.module.formose.controller;
 
-
 import javax.swing.ImageIcon;
 
 import org.openflexo.connie.exception.InvalidBindingException;
@@ -56,8 +55,6 @@ import org.openflexo.module.formose.widget.DomainModellingBrowser;
 import org.openflexo.technologyadapter.diagram.controller.DiagramTechnologyAdapterController;
 import org.openflexo.technologyadapter.diagram.controller.diagrameditor.FMLControlledDiagramEditor;
 import org.openflexo.technologyadapter.diagram.fml.FMLControlledDiagramVirtualModelInstanceNature;
-import org.openflexo.technologyadapter.gina.fml.FMLControlledFIBFlexoConceptInstanceNature;
-import org.openflexo.technologyadapter.gina.view.FMLControlledFIBFlexoConceptInstanceModuleView;
 import org.openflexo.technologyadapter.owl.gui.OWLIconLibrary;
 import org.openflexo.view.ModuleView;
 import org.openflexo.view.controller.FlexoController;
@@ -128,12 +125,6 @@ public class DomainModelPerspective extends FormosePerspective {
 				}
 			}
 
-			if (((FlexoConceptInstance) object).hasNature(FMLControlledFIBFlexoConceptInstanceNature.INSTANCE)) {
-
-				return new FMLControlledFIBFlexoConceptInstanceModuleView((FlexoConceptInstance) object, getController(), this,
-						getController().getModuleLocales());
-			}
-
 		}
 
 		// In all other cases...
@@ -161,9 +152,6 @@ public class DomainModelPerspective extends FormosePerspective {
 		if (object instanceof FlexoConceptInstance) {
 
 			if (((FlexoConceptInstance) object).getFlexoConcept().getName().equals(FMSConstants.DOMAIN_MODEL_MAPPING_CONCEPT_NAME)) {
-				return true;
-			}
-			if (((FlexoConceptInstance) object).hasNature(FMLControlledFIBFlexoConceptInstanceNature.INSTANCE)) {
 				return true;
 			}
 		}

@@ -48,7 +48,7 @@ import org.openflexo.gina.model.FIBComponent;
 import org.openflexo.module.formose.controller.FMSController;
 import org.openflexo.rm.Resource;
 import org.openflexo.rm.ResourceLocator;
-import org.openflexo.technologyadapter.gina.model.FMLFIBBindingFactory;
+import org.openflexo.fib.binding.FMLFIBBindingFactory;
 import org.openflexo.view.controller.FlexoController;
 
 /**

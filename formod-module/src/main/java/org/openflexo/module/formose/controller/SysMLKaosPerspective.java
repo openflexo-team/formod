@@ -54,8 +54,6 @@ import org.openflexo.module.formose.widget.SysMLKaosBrowser;
 import org.openflexo.technologyadapter.diagram.controller.DiagramTechnologyAdapterController;
 import org.openflexo.technologyadapter.diagram.controller.diagrameditor.FMLControlledDiagramEditor;
 import org.openflexo.technologyadapter.diagram.fml.FMLControlledDiagramVirtualModelInstanceNature;
-import org.openflexo.technologyadapter.gina.fml.FMLControlledFIBFlexoConceptInstanceNature;
-import org.openflexo.technologyadapter.gina.view.FMLControlledFIBFlexoConceptInstanceModuleView;
 import org.openflexo.view.ModuleView;
 import org.openflexo.view.controller.FlexoController;
 
@@ -112,12 +110,6 @@ public class SysMLKaosPerspective extends FormosePerspective {
 
 			}
 
-			if (((FlexoConceptInstance) object).hasNature(FMLControlledFIBFlexoConceptInstanceNature.INSTANCE)) {
-
-				return new FMLControlledFIBFlexoConceptInstanceModuleView((FlexoConceptInstance) object, getController(), this,
-						getController().getModuleLocales());
-			}
-
 		}
 
 		// In all other cases...
@@ -140,9 +132,6 @@ public class SysMLKaosPerspective extends FormosePerspective {
 		if (object instanceof FlexoConceptInstance) {
 
 			if (((FlexoConceptInstance) object).getFlexoConcept().getName().equals(FMSConstants.DIAGRAM_MAPPING_CONCEPT_NAME)) {
-				return true;
-			}
-			if (((FlexoConceptInstance) object).hasNature(FMLControlledFIBFlexoConceptInstanceNature.INSTANCE)) {
 				return true;
 			}
 		}

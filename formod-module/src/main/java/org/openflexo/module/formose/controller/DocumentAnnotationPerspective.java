@@ -52,8 +52,6 @@ import org.openflexo.module.formose.widget.AbstractFormoseProjectBrowser;
 import org.openflexo.module.formose.widget.DocumentAnnotationBrowser;
 import org.openflexo.module.formose.widget.ReferencesBrowser;
 import org.openflexo.technologyadapter.docx.nature.FMLControlledDocXVirtualModelInstanceNature;
-import org.openflexo.technologyadapter.gina.fml.FMLControlledFIBFlexoConceptInstanceNature;
-import org.openflexo.technologyadapter.gina.view.FMLControlledFIBFlexoConceptInstanceModuleView;
 import org.openflexo.view.ModuleView;
 
 /**
@@ -135,33 +133,6 @@ public class DocumentAnnotationPerspective extends FormosePerspective {
 
 		if (object instanceof FlexoConceptInstance) {
 
-			if (((FlexoConceptInstance) object).hasNature(FMLControlledFIBFlexoConceptInstanceNature.INSTANCE)) {
-
-				return new FMLControlledFIBFlexoConceptInstanceModuleView((FlexoConceptInstance) object, getController(), this,
-						getController().getModuleLocales()) {
-					@Override
-					public void willHide() {
-						super.willHide();
-						setBottomLeftView(null);
-						hideReferencesBrowser();
-					}
-
-					@Override
-					public void willShow() {
-						super.willShow();
-						// setBottomLeftView(browser);
-						getController().getControllerModel().setLeftViewVisible(true);
-						showReferencesBrowser();
-					}
-
-					@Override
-					protected void updateAsNormalMode() {
-						super.updateAsNormalMode();
-						getController().getControllerModel().setLeftViewVisible(true);
-						showReferencesBrowser();
-					}
-				};
-			}
 		}
 
 		// In all other cases...
@@ -185,9 +156,6 @@ public class DocumentAnnotationPerspective extends FormosePerspective {
 			return false;
 		}
 		if (object instanceof FlexoConceptInstance) {
-			if (((FlexoConceptInstance) object).hasNature(FMLControlledFIBFlexoConceptInstanceNature.INSTANCE)) {
-				return true;
-			}
 		}
 		return super.isRepresentableInModuleView(object);
 	}

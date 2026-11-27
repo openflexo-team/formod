@@ -65,7 +65,7 @@ import org.openflexo.module.formose.model.action.InstantiateDomainModelMethodolo
 import org.openflexo.module.formose.model.action.InstantiateSysMLKaosMethodology;
 import org.openflexo.technologyadapter.docx.DocXTechnologyAdapter;
 import org.openflexo.technologyadapter.docx.model.DocXDocument;
-import org.openflexo.technologyadapter.gina.controller.FMLControlledFIBController;
+import org.openflexo.view.controller.FlexoFIBController;
 import org.openflexo.view.controller.FlexoController;
 
 /**
@@ -76,7 +76,7 @@ import org.openflexo.view.controller.FlexoController;
  * 
  * @param <T>
  */
-public class FMSFIBController extends FMLControlledFIBController {
+public class FMSFIBController extends FlexoFIBController {
 
 	private static final Logger logger = Logger.getLogger(FMSFIBController.class.getPackage().getName());
 
