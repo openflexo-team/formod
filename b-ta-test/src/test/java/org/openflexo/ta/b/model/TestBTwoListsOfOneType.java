@@ -50,7 +50,9 @@ import org.openflexo.ta.b.model.substitution.BAssignSubstitution;
 /**
  * Edits of a node holding two lists of the same type: the return values and the parameters of an operation, the function and the
  * arguments of a call (both {@code BExpression}). Each list knows its own parsed items (P2PP-D-19): before, the first and the last items
- * were computed over both lists, and an edit of one of them damaged the other ({@code r1op(p1, p2)}, {@code f, b, c)}).
+ * were computed over both lists, and an edit of one of them damaged the other ({@code r1op(p1, p2)}, {@code f, b, c)}). Also the removals
+ * the update of a list as a zone fixes (P2PP-F-3): a separator written with a space ({@code ", "} for {@code ","}, P2PP-D-24), the last
+ * item of a list on several rows.
  */
 public class TestBTwoListsOfOneType {
 
@@ -115,5 +117,34 @@ public class TestBTwoListsOfOneType {
 		call(c).removeFromParameters(call(c).getParameters().get(0));
 		call(c).addToParameters(id(c, "z"));
 		assertEquals(source.replace("f(a)", "f(z)"), c.getBPrettyPrint());
+	}
+
+	/** P2PP-D-24: the separator of the next item goes with the space the source writes after it */
+	@Test
+	public void firstReturnValueRemoved() throws Exception {
+		String source = "MACHINE M\nOPERATIONS\n\tr1, r2 <-- op(p1) = skip\nEND";
+		BComponent c = parse(source);
+		op(c).removeFromReturnValues(op(c).getReturnValues().get(0));
+		assertEquals(source.replace("r1, r2", "r2"), c.getBPrettyPrint());
+	}
+
+	/** P2PP-D-24, on both sides of an assignment */
+	@Test
+	public void firstItemsOfAnAssignmentRemoved() throws Exception {
+		String source = "MACHINE M\nVARIABLES\n\tx, y\nOPERATIONS\n\top = x, y := 1, 2\nEND";
+		BComponent c = parse(source);
+		BAssignSubstitution assign = (BAssignSubstitution) op(c).getOperationBody();
+		assign.removeFromLeftExpressions(assign.getLeftExpressions().get(0));
+		assign.removeFromRightExpressions(assign.getRightExpressions().get(0));
+		assertEquals(source.replace("x, y := 1, 2", "y := 2"), c.getBPrettyPrint());
+	}
+
+	/** The last operation removed: the end-of-row comment of the one before stays, with no blank row added */
+	@Test
+	public void lastOperationRemoved() throws Exception {
+		String source = "MACHINE M\nOPERATIONS\n\top1 = skip;\n\top2 = skip; // two\n\top3 = skip\nEND";
+		BComponent c = parse(source);
+		c.removeFromOperations(c.getOperations().get(2));
+		assertEquals("MACHINE M\nOPERATIONS\n\top1 = skip;\n\top2 = skip // two\nEND", c.getBPrettyPrint());
 	}
 }
