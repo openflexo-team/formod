@@ -202,7 +202,6 @@ public class GivesFormoseNature extends GivesNatureAction<GivesFormoseNature, Fo
 		CreateBasicVirtualModelInstance action = CreateBasicVirtualModelInstance.actionType
 				.makeNewEmbeddedAction(getFocusedObject().getVirtualModelInstanceRepository().getRootFolder(), null, this);
 		action.setNewVirtualModelInstanceName(FMSConstants.FORMOSE_VIEW_NAME);
-		action.setNewVirtualModelInstanceTitle(FMSConstants.FORMOSE_VIEW_NAME);
 		action.setVirtualModel(formoseVirtualModel);
 
 		CreationScheme formoseViewCreationScheme = (CreationScheme) formoseVirtualModel
@@ -288,7 +287,6 @@ public class GivesFormoseNature extends GivesNatureAction<GivesFormoseNature, Fo
 			CreateBasicVirtualModelInstance action = CreateBasicVirtualModelInstance.actionType
 					.makeNewEmbeddedAction(getFocusedObject().getVirtualModelInstanceRepository().getRootFolder(), null, this);
 			action.setNewVirtualModelInstanceName(FMSConstants.FORMOSE_VIEW_NAME);
-			action.setNewVirtualModelInstanceTitle(FMSConstants.FORMOSE_VIEW_NAME);
 			action.setVirtualModel(formoseViewPoint);
 
 			// System.out.println("VirtualModel = " + formoseVirtualModel);
